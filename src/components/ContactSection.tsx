@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Send, TriangleAlert } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
@@ -105,12 +105,7 @@ export function ContactSection() {
                   <Mail aria-hidden="true" className="h-4 w-4" />
                   {contact.cta}
                 </a>
-              ) : (
-                <p className="mt-8 flex gap-3 rounded-2xl border border-amber-deep/30 bg-amber-soft p-4 text-sm leading-relaxed text-amber-deep">
-                  <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                  {contact.unconfiguredNotice}
-                </p>
-              )}
+              ) : null}
 
               <ul className="mt-8 space-y-4">
                 {contact.inquiryTypes.map((type) => (

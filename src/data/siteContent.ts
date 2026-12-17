@@ -45,7 +45,6 @@ export const siteContent = {
   ],
 
   hero: {
-    eyebrow: "Pediatric caustic esophageal injury",
     headline: "Preventing the Scar Before It Changes a Child's Life.",
     subheadline:
       "Advancing a targeted therapeutic approach to prevent caustic esophageal stricture following severe chemical injury.",
@@ -58,33 +57,32 @@ export const siteContent = {
     primaryCta: { label: "Explore the Science", href: "#mechanism" },
     secondaryCta: { label: "Meet Our Therapeutic Candidate", href: "#candidate" },
     illustration: {
+      ariaLabel: "How scarring can narrow the esophagus",
       caption:
-        "Schematic illustration of injury-induced fibrosis. Conceptual; not clinical imaging.",
-      sliderLabel: "Progression from healthy wall to fibrosis",
-      sliderHint: "Drag to scrub through the sequence, or select a stage.",
-      passage: {
-        button: "Trace passage",
-        running: "Tracing passage through the lumen…",
-        passed: "The illustrative bolus passes through the open lumen.",
-        stalled: "The illustrative bolus stalls where the lumen is narrowed.",
-        note: "Illustrative only. Not a model of clinical severity or swallowing function.",
+        "This illustration shows one possible outcome after a caustic injury. The anatomy is simplified and not to scale.",
+      sliderLabel: "How a stricture can form",
+      sliderHint: "Drag the slider or select a stage.",
+      sliderAriaLabel: "Esophageal wall stage",
+      traceLabel: "Trace passage",
+      lumenStatus: ["Open lumen", "Inflamed lining", "Narrowed lumen"],
+      traceMessages: {
+        passed: "The ball falls through the open lumen.",
+        stalled: "The ball stops where the lumen is narrowed.",
       },
-      lumenStatus: ["Lumen open", "Lumen narrowing", "Lumen markedly narrowed"],
+      stageGroupLabel: "Select a stage",
+      tickLabels: ["Healthy", "Injury", "Fibrosis"],
       stages: [
         {
           label: "Healthy esophageal wall",
-          detail: "Open lumen and flexible, layered tissue.",
-          target: 0,
+          detail: "The lining is intact. The open space inside is called the lumen.",
         },
         {
           label: "Chemical injury",
-          detail: "Damage to the lining and deeper layers, with inflammation.",
-          target: 38,
+          detail: "A caustic substance can damage the lining and cause swelling.",
         },
         {
           label: "Fibrosis and narrowing",
-          detail: "Dense scar tissue progressively narrows the lumen.",
-          target: 100,
+          detail: "As the wall heals, scar tissue can tighten and narrow the lumen.",
         },
       ],
     },
@@ -606,8 +604,6 @@ export const siteContent = {
         process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
         "",
     },
-    unconfiguredNotice:
-      "A public contact address has not been configured for this deployment. Set NEXT_PUBLIC_CONTACT_EMAIL to enable inquiry links.",
   },
 
   footer: {

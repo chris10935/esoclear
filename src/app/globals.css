@@ -164,3 +164,409 @@ h4 {
 .skip-link:focus {
   top: 1rem;
 }
+
+/* Esophageal cutaway slider */
+.eso {
+  --eso-teal: #0c7777;
+  --eso-ink: #102c43;
+  --eso-muted: #506575;
+  --eso-tint: #e8f6f6;
+  container-type: inline-size;
+  width: 100%;
+  color: var(--eso-ink);
+  font: 400 15px/1.38 var(--font-sans);
+}
+.eso section {
+  width: 100%;
+  text-align: left;
+  letter-spacing: -0.012em;
+}
+.eso-card {
+  padding: 30px 30px 28px;
+  border: 1px solid #dce3e5;
+  background: #fff;
+  box-shadow: 0 9px 30px rgb(17 47 60 / 0.058);
+  border-radius: 35px;
+}
+.eso-row {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 4.4%;
+  align-items: start;
+  min-height: 381px;
+}
+.eso-visual {
+  position: relative;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+.eso-anatomy,
+.eso-overlay {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.eso-anatomy svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.eso-pin {
+  position: absolute;
+  height: 31px;
+  top: calc(56% - 15px);
+  left: calc(50% + 31px);
+  pointer-events: none;
+  overflow: visible;
+}
+.eso-overlay {
+  pointer-events: none;
+}
+:where(.eso) button,
+:where(.eso) input {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+.eso button:focus-visible,
+.eso input:focus-visible {
+  outline: 3px solid #1b9da6;
+  outline-offset: 3px;
+}
+.eso-stages {
+  display: grid;
+  gap: 9px;
+}
+.eso-stage {
+  border: 1px solid #dbe1e3;
+  border-radius: 19px;
+  display: flex;
+  width: 100%;
+  min-height: 57px;
+  padding: 13px 14px;
+  align-items: flex-start;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.35;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.eso-stage span {
+  padding-top: 2px;
+}
+.eso-stage b {
+  flex: 0 0 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--eso-ink);
+  border-radius: 50%;
+  margin-top: 1px;
+  margin-right: 12px;
+}
+.eso-stage small {
+  display: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.46;
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+.eso-stage[aria-pressed="true"] {
+  background: var(--eso-tint);
+  border-color: var(--eso-teal);
+}
+.eso-stage[aria-pressed="true"] small {
+  display: block;
+}
+.eso-stage[aria-pressed="true"] b {
+  background: var(--eso-teal);
+}
+.eso-stage:hover {
+  border-color: var(--eso-teal);
+}
+.eso-actions {
+  margin-top: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.eso-trace,
+.eso-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 37px;
+}
+.eso-trace {
+  background: var(--eso-ink);
+  padding: 9px 17px;
+  color: #fff;
+}
+.eso-trace:hover {
+  background: var(--eso-teal);
+}
+.eso button svg {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.eso-status {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #29495d;
+  font-weight: 700;
+  letter-spacing: 0.046em;
+  text-transform: uppercase;
+}
+.eso-note {
+  margin-top: 6px;
+  min-height: 2.8em;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #29495d;
+  letter-spacing: 0;
+}
+.eso-controls {
+  border-top: 1px solid #dce2e5;
+  padding-top: 17px;
+}
+.eso-guide,
+.eso-caption,
+.eso-ticks {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--eso-muted);
+  font-size: 13px;
+}
+.eso-guide {
+  min-height: 33px;
+}
+.eso-guide strong {
+  margin-right: 8px;
+  color: var(--eso-ink);
+}
+.eso input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 33px;
+  --pos: 0%;
+  --track: linear-gradient(to right, var(--eso-teal) 0 var(--pos), #dce9eb var(--pos) 100%);
+}
+.eso input[type="range"]::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 10px;
+  background: var(--track);
+}
+.eso input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--eso-teal);
+  margin-top: -5.5px;
+}
+.eso input[type="range"]::-moz-range-track {
+  height: 7px;
+  border-radius: 10px;
+  background: var(--track);
+}
+.eso input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--eso-teal);
+  border-radius: 50%;
+  border: 0;
+}
+.eso-ticks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  font-weight: 500;
+}
+.eso-ticks span:nth-child(2) {
+  text-align: center;
+}
+.eso-ticks span:last-child {
+  text-align: right;
+}
+.eso-ticks .on {
+  color: var(--eso-teal);
+  font-weight: 700;
+}
+.eso-caption {
+  padding: 14px 10px 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  gap: 0;
+}
+.eso-caption > span {
+  margin-right: 24px;
+}
+.eso-replay {
+  flex-shrink: 0;
+  color: var(--eso-teal);
+  padding: 3px;
+  min-height: 28px;
+}
+.eso-replay:hover {
+  text-decoration: underline;
+}
+
+@container (max-width: 565px) {
+  .eso-card {
+    padding: 20px;
+    border-radius: 26px;
+  }
+  .eso-row {
+    gap: 3%;
+    grid-template-columns: 39% 1fr;
+    min-height: 362px;
+  }
+  .eso-stage b {
+    margin-right: 8px;
+  }
+  .eso-stage {
+    font-size: 14px;
+    padding: 11px 10px 12px;
+    border-radius: 15px;
+    min-height: 50px;
+  }
+  .eso-stage small {
+    font-size: 13px;
+  }
+  .eso-visual {
+    height: 300px;
+  }
+  .eso-pin {
+    height: 24px;
+    left: calc(50% + 25px);
+    top: calc(56% - 12px);
+  }
+  .eso-guide {
+    gap: 15px;
+    font-size: 12px;
+  }
+}
+@container (max-width: 455px) {
+  .eso-card {
+    padding: 17px 13px 18px;
+    border-radius: 24px;
+  }
+  .eso-row {
+    grid-template-columns: 37% 1fr;
+    gap: 3%;
+    min-height: 0;
+    padding-bottom: 19px;
+    align-items: center;
+  }
+  .eso-visual {
+    height: 78cqw;
+    max-height: 325px;
+    margin: 0;
+  }
+  .eso-pin {
+    display: none;
+  }
+  .eso-stage {
+    font-size: 13px;
+    padding: 9px 8px;
+    border-radius: 13px;
+    min-height: 44px;
+  }
+  .eso-stage span {
+    padding-top: 1px;
+  }
+  .eso-stage b {
+    font-size: 11px;
+    margin-right: 6px;
+    flex-basis: 19px;
+    height: 19px;
+  }
+  .eso-stage small {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .eso-stages {
+    gap: 6px;
+  }
+  .eso-actions {
+    margin-top: 12px;
+  }
+  .eso-status {
+    margin-top: 7px;
+    font-size: 10px;
+  }
+  .eso-trace {
+    min-height: 35px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .eso-caption {
+    font-size: 11.5px;
+    padding: 10px 5px 0;
+  }
+  .eso-caption > span {
+    margin-right: 8px;
+  }
+  .eso-ticks,
+  .eso-replay {
+    font-size: 12px;
+  }
+  .eso-guide {
+    display: block;
+    min-height: 0;
+  }
+  .eso-guide span {
+    display: block;
+    margin-top: 3px;
+  }
+  .eso-controls {
+    padding-top: 12px;
+  }
+}
+@container (max-width: 300px) {
+  .eso-row {
+    display: block;
+  }
+  .eso-visual {
+    height: 225px;
+    margin-bottom: 10px;
+  }
+  .eso-caption {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eso * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
